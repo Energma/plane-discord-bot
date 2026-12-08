@@ -1,0 +1,67 @@
+{
+  "event": "issue_comment",
+  "action": "created",
+  "webhook_id": "5b0f3d1e-8d4b-4c47-9a0e-0c6a3b1f2e02",
+  "workspace_id": "0d2c7c1a-2222-4a5e-9d55-6c1f0f2b9a20",
+  "workspace_slug": "energma-site",
+  "data": {
+    "id": "c0ffee00-0000-4000-8000-0000000000e1",
+    "actor_detail": {
+      "id": "9e8d7c6b-0000-4000-8000-0000000000a1",
+      "first_name": "Ana",
+      "last_name": "Kovač",
+      "display_name": "ana"
+    },
+    "issue_detail": {
+      "id": "b2e5f8d3-4c6e-4f70-9bac-1d2e3f4a5b6c",
+      "name": "Hero image is blurry on retina screens",
+      "description_html": "<p></p>",
+      "priority": "medium",
+      "start_date": null,
+      "target_date": null,
+      "sequence_id": 7,
+      "sort_order": 65535,
+      "is_draft": false
+    },
+    "project_detail": {
+      "id": "6b5a4c3d-0000-4000-8000-0000000000d2",
+      "identifier": "SITE",
+      "name": "Energma site",
+      "cover_image": null,
+      "logo_props": {},
+      "description": ""
+    },
+    "workspace_detail": {
+      "id": "0d2c7c1a-2222-4a5e-9d55-6c1f0f2b9a20",
+      "name": "Energma site",
+      "slug": "energma-site"
+    },
+    "comment_reactions": [],
+    "is_member": true,
+    "comment_stripped": "@everyone please look at this <@123456789012345678> — the 2x asset is missing.",
+    "comment_html": "<p>@everyone please look at this &lt;@123456789012345678&gt; — the 2x asset is missing.</p>",
+    "comment_json": {},
+    "attachments": [],
+    "access": "INTERNAL",
+    "created_at": "2026-12-08T17:05:00.000000Z",
+    "updated_at": "2026-12-08T17:05:00.000000Z",
+    "created_by": "9e8d7c6b-0000-4000-8000-0000000000a1",
+    "issue": "b2e5f8d3-4c6e-4f70-9bac-1d2e3f4a5b6c",
+    "project": "6b5a4c3d-0000-4000-8000-0000000000d2",
+    "workspace": "0d2c7c1a-2222-4a5e-9d55-6c1f0f2b9a20",
+    "actor": "9e8d7c6b-0000-4000-8000-0000000000a1"
+  },
+  "activity": {
+    "field": null,
+    "new_value": null,
+    "old_value": null,
+    "actor": {
+      "id": "9e8d7c6b-0000-4000-8000-0000000000a1",
+      "first_name": "Ana",
+      "last_name": "Kovač",
+      "display_name": "ana"
+    },
+    "old_identifier": null,
+    "new_identifier": null
+  }
+}
