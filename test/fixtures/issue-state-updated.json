@@ -1,0 +1,46 @@
+{
+  "event": "issue",
+  "action": "updated",
+  "webhook_id": "5b0f3d1e-8d4b-4c47-9a0e-0c6a3b1f2e01",
+  "workspace_id": "0d2c7c1a-1111-4a5e-9d55-6c1f0f2b9a10",
+  "workspace_slug": "supa-low",
+  "data": {
+    "id": "a1f4e7c2-3b5d-4e6f-8a9b-0c1d2e3f4a5b",
+    "labels": [],
+    "assignees": [
+      {
+        "id": "9e8d7c6b-0000-4000-8000-0000000000a1",
+        "first_name": "Ana",
+        "last_name": "Kovač",
+        "is_bot": false,
+        "display_name": "ana"
+      }
+    ],
+    "state": {
+      "id": "7f6e5d4c-0000-4000-8000-0000000000b2",
+      "name": "In Progress",
+      "color": "#f39c12",
+      "group": "started"
+    },
+    "name": "Login page returns 500 on expired session",
+    "priority": "high",
+    "sequence_id": 42,
+    "created_by": "1a2b3c4d-0000-4000-8000-0000000000c1",
+    "project": "6b5a4c3d-0000-4000-8000-0000000000d1",
+    "workspace": "0d2c7c1a-1111-4a5e-9d55-6c1f0f2b9a10",
+    "type": null
+  },
+  "activity": {
+    "field": "state_id",
+    "new_value": "7f6e5d4c-0000-4000-8000-0000000000b2",
+    "old_value": "7f6e5d4c-0000-4000-8000-0000000000b1",
+    "actor": {
+      "id": "9e8d7c6b-0000-4000-8000-0000000000a1",
+      "first_name": "Ana",
+      "last_name": "Kovač",
+      "display_name": "ana"
+    },
+    "old_identifier": null,
+    "new_identifier": null
+  }
+}

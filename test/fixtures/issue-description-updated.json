@@ -1,0 +1,20 @@
+{
+  "event": "issue",
+  "action": "updated",
+  "workspace_slug": "supa-low",
+  "data": {
+    "id": "a1f4e7c2-3b5d-4e6f-8a9b-0c1d2e3f4a5b",
+    "assignees": [],
+    "state": { "id": "7f6e5d4c-0000-4000-8000-0000000000b1", "name": "Todo", "group": "unstarted" },
+    "name": "Login page returns 500 on expired session",
+    "priority": "high",
+    "sequence_id": 42,
+    "project": "6b5a4c3d-0000-4000-8000-0000000000d1"
+  },
+  "activity": {
+    "field": "description_html",
+    "new_value": "<p>new text</p>",
+    "old_value": "<p>old text</p>",
+    "actor": { "id": "1a2b3c4d-0000-4000-8000-0000000000c1", "display_name": "marko" }
+  }
+}
