@@ -23,12 +23,11 @@ function embedSize(e: Embed): number {
 describe('new work item', () => {
   it('shows who, key, title, link, status, priority, type, assignee and reporter', async () => {
     const e = (await formatDelivery(fixture('issue-created'), ctx))!;
-    expect(e.author?.name).toBe('marko created a work item');
+    expect(e.author?.name).toBe('🆕 marko created a work item');
     expect(e.title).toBe('SUPA-42 · Login page returns 500 on expired session');
     expect(e.url).toBe(`${base}/supa-low/browse/SUPA-42/`);
-    expect(field(e, 'Status')).toBe('Todo');
-    expect(field(e, 'Priority')).toBe('High');
-    expect(field(e, 'Type')).toBe('Work item');
+    expect(field(e, 'Status')).toBe('🔵 Todo');
+    expect(field(e, 'Priority')).toBe('🟠 High');
     expect(field(e, 'Assignee')).toBe('ana');
     expect(field(e, 'Reporter')).toBe('marko');
     expect(e.footer.text).toBe('Plane · supa-low');
@@ -48,24 +47,24 @@ describe('new work item', () => {
 describe('status change', () => {
   it('shows old → new status', async () => {
     const e = (await formatDelivery(fixture('issue-state-updated'), ctx))!;
-    expect(e.author?.name).toBe('ana changed the status');
-    expect(e.description).toBe('**Todo** → **In Progress**');
-    expect(field(e, 'Status')).toBe('In Progress');
+    expect(e.author?.name).toBe('🔄 ana changed the status');
+    expect(e.description).toBe('🔵 Todo  ➜  🟡 **In Progress**');
+    expect(field(e, 'Status')).toBe('🟡 In Progress');
   });
 
   it('shows only the new status when the old one cannot be looked up', async () => {
     const e = (await formatDelivery(fixture('issue-state-updated'), { ...ctx, lookup: noLookup }))!;
-    expect(e.description).toBe('→ **In Progress**');
+    expect(e.description).toBe('➜  🟡 **In Progress**');
   });
 });
 
 describe('assignee change', () => {
   it('lists who was added and who was removed', async () => {
     const e = (await formatDelivery(fixture('issue-assignees-updated'), ctx))!;
-    expect(e.author?.name).toBe('marko changed the assignees');
+    expect(e.author?.name).toBe('👥 marko changed the assignees');
     expect(e.description).toBe('➕ ivan\n➖ ana');
     expect(field(e, 'Assignee')).toBe('ivan');
-    expect(field(e, 'Priority')).toBe('Urgent');
+    expect(field(e, 'Priority')).toBe('🔴 Urgent');
   });
 
   it('names removed people generically without a lookup', async () => {
@@ -88,12 +87,12 @@ describe('comment', () => {
       ws: energmaSite,
       lookup: noLookup,
     }))!;
-    expect(e.author?.name).toBe('ana commented');
+    expect(e.author?.name).toBe('💬 ana commented');
     expect(e.title).toBe('SITE-7 · Hero image is blurry on retina screens');
     expect(e.url).toBe(`${base}/energma-site/browse/SITE-7/`);
     expect(e.description).toContain('@​everyone');
     expect(e.description).not.toMatch(/@everyone|<@\d/);
-    expect(field(e, 'Priority')).toBe('Medium');
+    expect(field(e, 'Priority')).toBe('🟡 Medium');
   });
 
   it('truncates a very long comment', async () => {

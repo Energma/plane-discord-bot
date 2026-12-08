@@ -68,7 +68,7 @@ async function issueCreated(d: PlaneDelivery, issue: PlaneIssue, ctx: FormatCont
   const base = await issueBase(issue, ctx);
   return {
     ...base,
-    author: { name: inline(`${actorName(d)} created a work item`, MAX.author) },
+    author: { name: inline(`🆕 ${actorName(d)} created a work item`, MAX.author) },
     color: COLOR.created,
     fields: await issueFields(issue, ctx, actorName(d)),
   };
@@ -80,11 +80,11 @@ async function statusChanged(d: PlaneDelivery, issue: PlaneIssue, ctx: FormatCon
   const from = (oldId && (await ctx.lookup.state(ctx.ws, issue.project, oldId))) || undefined;
   const to = issue.state?.name;
   const change = from
-    ? `**${inline(from, 60)}** → **${inline(to ?? '?', 60)}**`
-    : `→ **${inline(to ?? '?', 60)}**`;
+    ? `${statusDot(from)} ${inline(from, 60)}  ➜  ${statusDot(to)} **${inline(to ?? '?', 60)}**`
+    : `➜  ${statusDot(to)} **${inline(to ?? '?', 60)}**`;
   return {
     ...base,
-    author: { name: inline(`${actorName(d)} changed the status`, MAX.author) },
+    author: { name: inline(`🔄 ${actorName(d)} changed the status`, MAX.author) },
     description: change,
     color: COLOR.status,
     fields: await issueFields(issue, ctx),
@@ -104,7 +104,7 @@ async function assigneesChanged(d: PlaneDelivery, issue: PlaneIssue, ctx: Format
   if (removed.length) lines.push(`➖ ${await names(removed)}`);
   return {
     ...base,
-    author: { name: inline(`${actorName(d)} changed the assignees`, MAX.author) },
+    author: { name: inline(`👥 ${actorName(d)} changed the assignees`, MAX.author) },
     description: lines.join('\n') || 'Assignees updated',
     color: COLOR.assignees,
     fields: await issueFields(issue, ctx),
@@ -121,12 +121,12 @@ async function commentCreated(d: PlaneDelivery, ctx: FormatContext): Promise<Emb
   const key = identifier && seq != null ? `${identifier}-${seq}` : undefined;
   const who = userName(c.actor_detail) ?? actorName(d);
   const text = c.comment_stripped?.trim() || '(no text — the comment may contain only an image or file)';
-  const fields = [{ name: 'Priority', value: priorityLabel(c.issue_detail?.priority), inline: true }];
+  const fields = [{ name: 'Priority', value: priorityBadge(c.issue_detail?.priority), inline: true }];
   return {
-    author: { name: inline(`${who} commented`, MAX.author) },
+    author: { name: inline(`💬 ${who} commented`, MAX.author) },
     title: inline(`${key ? `${key} · ` : ''}${c.issue_detail?.name ?? 'Work item'}`, MAX.title),
     url: issueUrl(ctx, c.project, c.issue, key),
-    description: block(text, MAX.description),
+    description: quote(block(text, MAX.description - 200)),
     color: COLOR.comment,
     fields,
     footer: footer(ctx),
@@ -154,10 +154,8 @@ async function issueFields(issue: PlaneIssue, ctx: FormatContext, reporterFallba
   const reporter =
     (issue.created_by && (await ctx.lookup.member(ctx.ws, issue.created_by))) || reporterFallback || '—';
   return [
-    { name: 'Status', value: inline(issue.state?.name ?? '—', MAX.field), inline: true },
-    { name: 'Priority', value: priorityLabel(issue.priority), inline: true },
-    // Community Plane has no work item types API; every item is a plain work item.
-    { name: 'Type', value: 'Work item', inline: true },
+    { name: 'Status', value: `${statusDot(issue.state?.name)} ${inline(issue.state?.name ?? '—', MAX.field)}`, inline: true },
+    { name: 'Priority', value: priorityBadge(issue.priority), inline: true },
     {
       name: assignees.length > 1 ? 'Assignees' : 'Assignee',
       value: inline(assignees.join(', ') || 'Unassigned', MAX.field),
@@ -197,6 +195,31 @@ function actorName(d: PlaneDelivery): string {
 function priorityLabel(p: string | null | undefined): string {
   if (!p || p === 'none') return 'None';
   return p.charAt(0).toUpperCase() + p.slice(1);
+}
+
+const PRIORITY_DOT: Record<string, string> = { urgent: '🔴', high: '🟠', medium: '🟡', low: '🔵' };
+
+function priorityBadge(p: string | null | undefined): string {
+  return `${PRIORITY_DOT[p ?? ''] ?? '⚪'} ${priorityLabel(p)}`;
+}
+
+/** States are free-form per project, so the dot follows words in the name. */
+function statusDot(name: string | null | undefined): string {
+  const n = (name ?? '').toLowerCase();
+  if (/block/.test(n)) return '🔴';
+  if (/review|test/.test(n)) return '🟣';
+  if (/progress/.test(n)) return '🟡';
+  if (/done|deploy/.test(n)) return '🟢';
+  if (/todo|to do/.test(n)) return '🔵';
+  return '⚪';
+}
+
+function quote(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => `> ${line}`)
+    .join('\n')
+    .slice(0, MAX.description);
 }
 
 function issueUrl(ctx: FormatContext, projectId: string, issueId: string, key?: string): string {
